@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thinking of You, My Dear 🌷</title>
+  <style>
+    :root {
+      --bg: #faf7f9;
+      --card: #ffffff;
+      --primary: #be185d;
+      --primary-dark: #9d174d;
+      --primary-light: #fce7f3;
+      --violet: #6d28d9;
+      --violet-light: #ede9fe;
+      --text: #334155;
+      --heading: #1e293b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 1rem 4rem;
+      overflow-x: hidden;
+    }
+
+    /* Gentle Floating Petals */
+    .falling-item {
+      position: fixed;
+      top: -40px;
+      font-size: 1.4rem;
+      pointer-events: none;
+      z-index: 999;
+      animation: fallDown linear forwards;
+    }
+    @keyframes fallDown {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0.15; }
+    }
+
+    header { text-align: center; margin-bottom: 1.2rem; }
+    header h1 { color: var(--heading); font-size: 1.9rem; margin-bottom: 0.3rem; }
+    header p { color: #64748b; font-size: 0.95rem; }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      max-width: 880px;
+      z-index: 10;
+    }
+    .tab-btn {
+      background: var(--card);
+      border: 2px solid var(--violet-light);
+      color: var(--heading);
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { background: var(--violet-light); }
+    .tab-btn.active {
+      background: var(--violet);
+      color: #fff;
+      border-color: var(--violet);
+      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.2);
+    }
+
+    /* Main Card */
+    .container {
+      width: 100%;
+      max-width: 880px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(30, 41, 59, 0.06);
+    }
+    .tab-content { display: none; animation: fadeIn 0.35s ease; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: var(--heading);
+      margin-bottom: 0.8rem;
+      border-bottom: 2px solid var(--violet-light);
+      padding-bottom: 0.5rem;
+    }
+    p.intro { color: #64748b; margin-bottom: 1.3rem; line-height: 1.6; }
+
+    .btn {
+      background: var(--violet);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn:hover { background: #5b21b6; transform: translateY(-2px); }
+    .btn-rose { background: var(--primary); }
+    .btn-rose:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--violet);
+      border: 2px solid var(--violet);
+    }
+    .btn-outline:hover { background: var(--violet-light); }
+
+    /* TAB 1: GRATITUDE & MEMORIES */
+    .hero-banner {
+      background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 100%);
+      border-radius: 16px;
+      padding: 1.8rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .hero-banner h3 { color: var(--violet); font-size: 1.45rem; margin-bottom: 0.5rem; }
+    .hero-banner p { color: #475569; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+    .surprise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+    .gift-card {
+      background: #faf8fc;
+      border: 1px solid #ddd6fe;
+      border-radius: 16px;
+      padding: 1.4rem;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .gift-card:hover { transform: translateY(-2px); background: var(--violet-light); }
+    .gift-card .icon { font-size: 2.2rem; margin-bottom: 0.5rem; display: block; }
+    .gift-reveal {
+      display: none;
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(109, 40, 217, 0.15);
+      color: var(--heading);
+      font-weight: 500;
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+    .gift-card.opened { background: #fff; border-color: var(--violet); }
+    .gift-card.opened .gift-reveal { display: block; }
+
+    /* TAB 2: SINCERE APOLOGY (NO PRESSURE) */
+    .apology-box {
+      background: linear-gradient(to bottom right, #faf5ff, #fdf2f8);
+      border: 1px solid #e9d5ff;
+      border-radius: 16px;
+      padding: 1.8rem;
+      line-height: 1.8;
+      font-size: 1.02rem;
+      color: var(--heading);
+    }
+    .apology-box p { margin-bottom: 1rem; }
+    .reflection-list {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin: 1.2rem 0;
+      border-left: 4px solid var(--violet);
+    }
+    .reflection-list li { margin-bottom: 0.5rem; margin-left: 1rem; }
+    .acknowledge-zone {
+      text-align: center;
+      margin-top: 1.5rem;
+      padding: 1.2rem;
+    }
+    #apology-response {
+      display: none;
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--violet);
+      line-height: 1.6;
+    }
+
+    /* TAB 3: MEMORY VIDEO MAKER */
+    .studio-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      background: #f8fafc;
+      padding: 1.2rem;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 1.2rem;
+    }
+    .control-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 0.4rem;
+    }
+    .control-group input[type="file"],
+    .control-group select,
+    .control-group input[type="text"] {
+      width: 100%;
+      padding: 0.55rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.9rem;
+    }
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto 1.2rem;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0f172a;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      aspect-ratio: 16 / 9;
+    }
+    #memoryCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .studio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    #studio-status {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--violet);
+      min-height: 1.4rem;
+    }
+
+    @media (max-width: 560px) {
+      .container { padding: 1.2rem; }
+      header h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Thinking of You, My Dear 🌷</h1>
+    <p>No pressure, no expectations—just gratitude and an honest apology</p>
+  </header>
+
+  <nav class="tabs">
+    <button type="button" class="tab-btn active" data-target="gratitude">🌷 Little Notes</button>
+    <button type="button" class="tab-btn" data-target="apology">💜 My Apology</button>
+    <button type="button" class="tab-btn" data-target="videomaker">🎬 Memory Video</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- PAGE 1: GRATITUDE & LITTLE NOTES -->
+    <section id="gratitude" class="tab-content active">
+      <div class="hero-banner">
+        <h3>Thank You for the Memories, My Dear 🌷</h3>
+        <p>Even though things have changed between us, today still reminds me how grateful I am for the time we shared. Whenever you're ready, you can tap each card below.</p>
+        <br>
+        <button type="button" class="btn btn-outline" onclick="launchPetals()">🌸 Send Gentle Petals</button>
+      </div>
+
+      <h2>Things I Want You to Know</h2>
+      <div class="surprise-grid">
+        <div class="gift-card" onclick="openCard(this)">
+          <span class="icon">🤍</span>
+          <h4>Note #1: Gratitude</h4>
+          <div class="gift-reveal">
+            Thank you for every laugh, every conversation, and all the patience you gave me. I will always cherish the good memories we built together.
+          </div>
+        </div>
+
+        <div class="gift-card" onclick="openCard(this)">
+          <span class="icon">🌿</span>
+          <h4>Note #2: Your Peace</h4>
+          <div class="gift-reveal">
+            I respect your space and your healing. You don't owe me an immediate reply or decision—your peace of mind comes first.
+          </div>
+        </div>
+
+        <div class="gift-card" onclick="openCard(this)">
+          <span class="icon">✨</span>
+          <h4>Note #3: My Wish for You</h4>
+          <div class="gift-reveal">
+            No matter what happens next, I genuinely wish you happiness, calm days, and everything good that you deserve in life, my dear.
+          </div>
+        </div>
+
+        <div class="gift-card" onclick="openCard(this)">
+          <span class="icon">🎞️</span>
+          <h4>Note #4: Our Moments</h4>
+          <div class="gift-reveal">
+            I put together a small space in the <strong>Memory Video</strong> tab to look back on our favorite photos with music, just to honor the good times.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: ACCOUNTABILITY & APOLOGY -->
+    <section id="apology" class="tab-content">
+      <h2>I'm Truly Sorry, My Dear 💜</h2>
+      <p class="intro">I made this space not to pressure you, but because you deserve a sincere apology without excuses.</p>
+
+      <div class="apology-box">
+        <!-- EDIT YOUR PERSONAL APOLOGY MESSAGE BELOW -->
+        <p>My dear,</p>
+        <p>
+          I've had time to reflect on everything that happened, and I am deeply sorry for the ways I hurt you, let you down, or made you feel unheard. You deserved better from me, and I take full responsibility for my mistakes.
+        </p>
+        <p>
+          I'm not writing this to force anything or ask you to forget the pain right away. I just wanted to own up to what I did wrong and let you know that I truly regret causing you stress or sadness.
+        </p>
+
+        <div class="reflection-list">
+          <strong>What I've Learned and Am Working On:</strong>
+          <ul>
+            <li>Listening with genuine patience instead of letting pride or emotions take over.</li>
+            <li>Respecting boundaries and communicating with calm, steady care.</li>
+            <li>Becoming a better, more thoughtful person—regardless of what the future holds.</li>
+          </ul>
+        </div>
+
+        <p>Thank you for reading this, my dear. Take all the time and space you need. 🌷</p>
+      </div>
+
+      <div class="acknowledge-zone">
+        <button type="button" class="btn" id="read-btn" onclick="acknowledgeNote()">I read your message 🌷</button>
+        <div id="apology-response">
+          Thank you for taking the time to read this, my dear. Wishing you peace and gentle days ahead. 💜
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: AUTOMATIC VIDEO & MUSIC MEMORY MAKER -->
+    <section id="videomaker" class="tab-content">
+      <h2>Memory Tribute Video Maker 🎬🎶</h2>
+      <p class="intro">Upload photos and a meaningful song to create a gentle tribute video of your favorite moments.</p>
+
+      <div class="studio-controls">
+        <div class="control-group">
+          <label>1. Upload Photos (Multiple)</label>
+          <input type="file" id="photoInput" accept="image/*" multiple />
+        </div>
+        <div class="control-group">
+          <label>2. Upload Background Music (MP3/M4A)</label>
+          <input type="file" id="audioInput" accept="audio/*" />
+        </div>
+        <div class="control-group">
+          <label>3. Visual Effect</label>
+          <select id="effectSelect">
+            <option value="petals">Falling Tulips & Violet Petals 🌷</option>
+            <option value="kenburns">Gentle Zoom & Soft Glow ✨</option>
+            <option value="hearts">Floating Hearts & Sparkles 💜</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>4. Overlay Caption Text</label>
+          <input type="text" id="captionInput" value="Thank You for the Memories, My Dear 🌷" />
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="memoryCanvas" width="1280" height="720"></canvas>
+      </div>
+
+      <div class="studio-actions">
+        <button type="button" class="btn" onclick="startSlideshow(false)">▶️ Play Preview</button>
+        <button type="button" class="btn btn-rose" onclick="startSlideshow(true)">⏺️ Generate & Download Video</button>
+        <button type="button" class="btn btn-outline" onclick="stopSlideshow()">⏹️ Stop</button>
+      </div>
+      <div id="studio-status">Upload at least 1 photo above to create your memory video.</div>
+      <audio id="bgAudio" crossorigin="anonymous"></audio>
+    </section>
+
+  </main>
+
+  <script>
+    // Tab Navigation
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+      });
+    });
+
+    // Gentle Falling Petals Effect
+    function spawnFalling(emojis, count) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = 'falling-item';
+          el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+          el.style.left = Math.random() * 95 + 'vw';
+          el.style.animationDuration = (3 + Math.random() * 2.5) + 's';
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 5500);
+        }, i * 140);
+      }
+    }
+
+    function launchPetals() {
+      spawnFalling(['🌷', '🌸', '💜', '✨'], 20);
+    }
+
+    // Note Card Reveal
+    function openCard(card) {
+      if (!card.classList.contains('opened')) {
+        card.classList.add('opened');
+        spawnFalling(['🌷', '✨'], 8);
+      }
+    }
+
+    // Respectful Acknowledgment Trigger
+    function acknowledgeNote() {
+      document.getElementById('apology-response').style.display = 'block';
+      document.getElementById('read-btn').style.display = 'none';
+      spawnFalling(['🌷', '💜', '✨'], 18);
+    }
+
+    // ==========================================
+    // AUTOMATIC VIDEO & MUSIC MEMORY MAKER
+    // ==========================================
+    const canvas = document.getElementById('memoryCanvas');
+    const ctx = canvas.getContext('2d');
+    const bgAudio = document.getElementById('bgAudio');
+    const statusEl = document.getElementById('studio-status');
+
+    let loadedImages = [];
+    let animFrameId = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let particles = [];
+
+    function drawPlaceholder() {
+      ctx.fillStyle = '#1e1b4b';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#e9d5ff';
+      ctx.font = 'bold 40px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Memory Video Preview 🌷', canvas.width / 2, canvas.height / 2 - 15);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '24px Segoe UI, sans-serif';
+      ctx.fillText('Upload photos & music above, then press Play or Generate Video', canvas.width / 2, canvas.height / 2 + 35);
+    }
+    drawPlaceholder();
+
+    document.getElementById('photoInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+      loadedImages = [];
+      let count = 0;
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            loadedImages.push(img);
+            count++;
+            if (count === files.length) {
+              statusEl.innerText = `✅ ${loadedImages.length} photo(s) ready! Add music (optional) and click Play or Generate Video.`;
+              drawSingleSlide(loadedImages[0], 0, 1);
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    document.getElementById('audioInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        bgAudio.src = URL.createObjectURL(file);
+        statusEl.innerText = `🎶 Music loaded: ${file.name}`;
+      }
+    });
+
+    function initParticles(effectType) {
+      particles = [];
+      const icons = effectType === 'petals' ? ['🌷', '🌸', '💜'] : (effectType === 'hearts' ? ['💜', '💖', '✨'] : ['✨', '💫']);
+      for (let i = 0; i < 24; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          speedY: 1.2 + Math.random() * 2,
+          speedX: (Math.random() - 0.5) * 1.2,
+          size: 24 + Math.random() * 20,
+          icon: icons[Math.floor(Math.random() * icons.length)]
+        });
+      }
+    }
+
+    function drawSingleSlide(img, progress, alpha) {
+      ctx.save();
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.globalAlpha = 0.35 * alpha;
+      ctx.drawImage(img, -40, -40, canvas.width + 80, canvas.height + 80);
+
+      const scale = 1 + progress * 0.1;
+      const imgRatio = img.width / img.height;
+      const canvasRatio = canvas.width / canvas.height;
+      let drawW, drawH;
+
+      if (imgRatio > canvasRatio) {
+        drawW = canvas.width * 0.88;
+        drawH = drawW / imgRatio;
+      } else {
+        drawH = canvas.height * 0.88;
+        drawW = drawH * imgRatio;
+      }
+
+      drawW *= scale;
+      drawH *= scale;
+      const x = (canvas.width - drawW) / 2;
+      const y = (canvas.height - drawH) / 2;
+
+      ctx.globalAlpha = alpha;
+      ctx.shadowColor = 'rgba(0,0,0,0.6)';
+      ctx.shadowBlur = 25;
+      ctx.drawImage(img, x, y, drawW, drawH);
+      ctx.restore();
+
+      const effectType = document.getElementById('effectSelect').value;
+      ctx.font = '30px serif';
+      particles.forEach(p => {
+        ctx.fillText(p.icon, p.x, p.y);
+        if (effectType === 'petals') {
+          p.y += p.speedY;
+          p.x += Math.sin(p.y * 0.02) * 1.3;
+          if (p.y > canvas.height + 30) { p.y = -20; p.x = Math.random() * canvas.width; }
+        } else {
+          p.y -= p.speedY;
+          p.x += p.speedX;
+          if (p.y < -30) { p.y = canvas.height + 20; p.x = Math.random() * canvas.width; }
+        }
+      });
+
+      const caption = document.getElementById('captionInput').value.trim();
+      if (caption) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+        ctx.fillRect(0, canvas.height - 85, canvas.width, 85);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '600 32px Segoe UI, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(caption, canvas.width / 2, canvas.height - 32);
+        ctx.restore();
+      }
+    }
+
+    function stopSlideshow() {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      bgAudio.pause();
+      bgAudio.currentTime = 0;
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+    }
+
+    function startSlideshow(recordVideo) {
+      if (!loadedImages.length) {
+        statusEl.innerText = '⚠️ Please upload at least 1 photo first!';
+        return;
+      }
+      stopSlideshow();
+      initParticles(document.getElementById('effectSelect').value);
+
+      const slideDuration = 3800;
+      const totalDuration = loadedImages.length * slideDuration;
+      const startTime = performance.now();
+
+      if (recordVideo) {
+        recordedChunks = [];
+        const canvasStream = canvas.captureStream(30);
+        let combinedStream = canvasStream;
+
+        if (bgAudio.src) {
+          try {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const source = audioCtx.createMediaElementSource(bgAudio);
+            const dest = audioCtx.createMediaStreamDestination();
+            source.connect(dest);
+            source.connect(audioCtx.destination);
+            combinedStream = new MediaStream([
+              ...canvasStream.getVideoTracks(),
+              ...dest.stream.getAudioTracks()
+            ]);
+          } catch (err) {
+            console.log('Audio stream fallback to video only:', err);
+          }
+        }
+
+        mediaRecorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm' });
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data.size > 0) recordedChunks.push(e.data);
+        };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Memories-My-Dear.webm';
+          a.click();
+          statusEl.innerText = '✅ Video downloaded! Check your Downloads folder.';
+        };
+        mediaRecorder.start();
+        statusEl.innerText = '⏺️ Recording your video... Please wait until it finishes.';
+      } else {
+        statusEl.innerText = '▶️ Playing slideshow...';
+      }
+
+      if (bgAudio.src) {
+        bgAudio.play().catch(() => {});
+      }
+
+      function renderLoop(now) {
+        const elapsed = now - startTime;
+        if (elapsed >= totalDuration) {
+          stopSlideshow();
+          if (!recordVideo) statusEl.innerText = '✨ Slideshow finished! Click Play again or Generate & Download Video.';
+          return;
+        }
+
+        const slideIndex = Math.floor(elapsed / slideDuration);
+        const slideElapsed = elapsed % slideDuration;
+        const progress = slideElapsed / slideDuration;
+
+        let alpha = 1;
+        if (slideElapsed < 450) alpha = slideElapsed / 450;
+        else if (slideElapsed > slideDuration - 450) alpha = (slideDuration - slideElapsed) / 450;
+
+        drawSingleSlide(loadedImages[slideIndex], progress, Math.max(0, Math.min(1, alpha)));
+        animFrameId = requestAnimationFrame(renderLoop);
+      }
+
+      animFrameId = requestAnimationFrame(renderLoop);
+    }
+  </script>
+</body>
+</html>
