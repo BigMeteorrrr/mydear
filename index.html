@@ -368,10 +368,10 @@
 
   <main class="container">
 
-    <!-- PAGE 1: 20 PRE-LOADED PICTURES LOOPING UNTIL ALL 35 MESSAGES APPEAR -->
+    <!-- PAGE 1: 20 PICTURES PRIMARY LOOP UNTIL ALL 20 PHOTOS & ALL 35 MESSAGES FINISH -->
     <section id="slideshow" class="tab-content active">
       <h2>Our Memories, My Dear 🌷</h2>
-      <p class="intro">The pictures will loop gently until every single message has been shared with you. Tap the music button above anytime for soft piano music.</p>
+      <p class="intro">Every picture and message will play through completely so nothing is missed. Tap the music button above anytime for soft piano music.</p>
 
       <div class="slideshow-stage">
         <div class="msg-counter" id="msgCounter">Note 1 / 35</div>
@@ -598,11 +598,13 @@
     }, { once: true });
 
     // =========================================================================
-    // 4. LOOPING SLIDESHOW UNTIL ALL 35 POP-UP MESSAGES APPEAR
+    // 4. PICTURES-PRIMARY LOOP (STOPS ONLY AFTER ALL 20 PHOTOS & ALL 35 NOTES)
     // =========================================================================
     let currentPhotoIdx = 0;
+    let photosShownCount = 0;
     let slideRunning = true;
     let isFinished = false;
+    let allMessagesFinished = false;
     let slideInterval = null;
     let popupInterval = null;
     let msgCounter = 0;
@@ -627,8 +629,20 @@
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
+    function completePresentation() {
+      if (isFinished) return;
+      clearInterval(slideInterval);
+      clearInterval(popupInterval);
+      slideRunning = false;
+      isFinished = true;
+      slidePlayBtn.innerText = '🔄 Replay Memories';
+      mainCaption.innerText = 'All 20 memories & 35 notes shared with love, my dear 🌷💜';
+      spawnFalling(['🌷', '💜', '✨'], 16);
+    }
+
     function displayPhoto(idx) {
       currentPhotoIdx = (idx + preloadedPhotos.length) % preloadedPhotos.length;
+      photosShownCount++;
       const item = preloadedPhotos[currentPhotoIdx];
       slideCounter.innerText = `Photo ${currentPhotoIdx + 1} / ${preloadedPhotos.length}`;
 
@@ -646,16 +660,15 @@
       }, 250);
     }
 
-    function finishPresentation() {
-      clearInterval(popupInterval);
-      setTimeout(() => {
-        clearInterval(slideInterval);
-        slideRunning = false;
-        isFinished = true;
-        slidePlayBtn.innerText = '🔄 Replay Memories';
-        mainCaption.innerText = 'All 35 notes shared with love & gratitude, my dear 🌷💜';
-        spawnFalling(['🌷', '💜', '✨'], 14);
-      }, 5600);
+    function advanceSlideLoop() {
+      // Pictures are primary: only stop once we've finished the last photo (20/20)
+      // AND all 35 messages have finished displaying
+      const onLastPhotoOfCycle = (currentPhotoIdx === preloadedPhotos.length - 1);
+      if (onLastPhotoOfCycle && photosShownCount >= preloadedPhotos.length && allMessagesFinished) {
+        completePresentation();
+        return;
+      }
+      displayPhoto(currentPhotoIdx + 1);
     }
 
     function spawnPopupMessage() {
@@ -679,24 +692,37 @@
       popupLayer.appendChild(bubble);
       setTimeout(() => bubble.remove(), 5600);
 
+      // Once the 35th message is spawned, wait for its 5.6s fade-out before marking messages complete
       if (msgCounter >= variedPopups.length) {
-        finishPresentation();
+        clearInterval(popupInterval);
+        setTimeout(() => {
+          allMessagesFinished = true;
+          // If the slideshow was already sitting on Photo 20/20 waiting for messages to finish, complete now
+          if (currentPhotoIdx === preloadedPhotos.length - 1 && photosShownCount >= preloadedPhotos.length) {
+            completePresentation();
+          }
+        }, 5600);
       }
     }
 
     function startAutoLoops() {
-      slideInterval = setInterval(() => displayPhoto(currentPhotoIdx + 1), 4800);
-      popupInterval = setInterval(spawnPopupMessage, 2500);
+      slideInterval = setInterval(advanceSlideLoop, 4800);
+      if (!allMessagesFinished && msgCounter < variedPopups.length) {
+        popupInterval = setInterval(spawnPopupMessage, 2500);
+      }
     }
 
     function toggleSlideshow() {
       if (isFinished) {
-        // Continue from the exact photo index where it paused, while replaying the 35 messages
+        // Reset and replay the full 20-photo & 35-message journey
         isFinished = false;
+        allMessagesFinished = false;
         msgCounter = 0;
+        photosShownCount = 0;
+        currentPhotoIdx = 0;
         slideRunning = true;
         startPianoMusic();
-        displayPhoto(currentPhotoIdx + 1);
+        displayPhoto(0);
         spawnPopupMessage();
         startAutoLoops();
         slidePlayBtn.innerText = '⏸️ Pause Slideshow';
@@ -711,7 +737,7 @@
       } else {
         slideRunning = true;
         startPianoMusic();
-        spawnPopupMessage();
+        if (msgCounter < variedPopups.length) spawnPopupMessage();
         startAutoLoops();
         slidePlayBtn.innerText = '⏸️ Pause Slideshow';
       }
