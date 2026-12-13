@@ -9,7 +9,6 @@
       --bg: #faf7f9;
       --card: #ffffff;
       --primary: #be185d;
-      --primary-dark: #9d174d;
       --primary-light: #fce7f3;
       --violet: #6d28d9;
       --violet-light: #ede9fe;
@@ -44,6 +43,32 @@
     header { text-align: center; margin-bottom: 1.2rem; }
     header h1 { color: var(--heading); font-size: 1.9rem; margin-bottom: 0.3rem; }
     header p { color: #64748b; font-size: 0.95rem; }
+
+    /* Top Music Bar */
+    .music-bar {
+      background: #fff;
+      border: 1px solid #ddd6fe;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.08);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--violet);
+    }
+    .music-toggle {
+      background: var(--violet);
+      color: #fff;
+      border: none;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
 
     /* Navigation Tabs */
     .tabs {
@@ -113,8 +138,6 @@
       gap: 0.4rem;
     }
     .btn:hover { background: #5b21b6; transform: translateY(-2px); }
-    .btn-rose { background: var(--primary); }
-    .btn-rose:hover { background: var(--primary-dark); }
     .btn-outline {
       background: #fff;
       color: var(--violet);
@@ -122,21 +145,135 @@
     }
     .btn-outline:hover { background: var(--violet-light); }
 
-    /* TAB 1: GRATITUDE & MEMORIES */
-    .hero-banner {
-      background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 100%);
-      border-radius: 16px;
-      padding: 1.8rem;
-      text-align: center;
-      margin-bottom: 1.5rem;
+    /* TAB 1: SLIDESHOW WITH POP-UP MESSAGES */
+    .upload-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px dashed #c4b5fd;
+      border-radius: 14px;
+      padding: 0.9rem;
+      margin-bottom: 1.2rem;
     }
-    .hero-banner h3 { color: var(--violet); font-size: 1.45rem; margin-bottom: 0.5rem; }
-    .hero-banner p { color: #475569; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+    .file-label {
+      background: #fff;
+      border: 2px solid var(--violet);
+      color: var(--violet);
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .file-label:hover { background: var(--violet); color: #fff; }
+    .file-label input[type="file"] { display: none; }
+
+    .slideshow-stage {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto 1.2rem;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0f172a;
+      aspect-ratio: 16 / 10;
+      box-shadow: 0 15px 35px rgba(15, 23, 42, 0.22);
+    }
+    .slide-bg {
+      position: absolute;
+      inset: -20px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(20px) brightness(0.45);
+      transition: background-image 1s ease;
+    }
+    .slide-img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      z-index: 2;
+      opacity: 0;
+      transform: scale(1);
+      transition: opacity 1s ease, transform 5.5s ease-out;
+    }
+    .slide-img.active {
+      opacity: 1;
+      transform: scale(1.07);
+    }
+    .empty-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #f3e8ff;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .empty-placeholder span { font-size: 2.8rem; margin-bottom: 0.6rem; }
+
+    /* Pop-up Floating Messages inside Slideshow */
+    .popup-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .popup-bubble {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      color: #1e293b;
+      padding: 0.7rem 1.1rem;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      max-width: 260px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      border-left: 4px solid var(--violet);
+      animation: popFloat 5.2s ease-in-out forwards;
+    }
+    @keyframes popFloat {
+      0% { opacity: 0; transform: translateY(18px) scale(0.92); }
+      15% { opacity: 1; transform: translateY(0) scale(1); }
+      82% { opacity: 1; transform: translateY(-10px) scale(1); }
+      100% { opacity: 0; transform: translateY(-22px) scale(0.96); }
+    }
+
+    .bottom-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.9));
+      padding: 2rem 1rem 0.9rem;
+      text-align: center;
+      color: #fff;
+    }
+    .bottom-caption p { font-size: 1rem; font-weight: 500; }
+
+    .controls-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    /* TAB 2: LITTLE NOTES */
     .surprise-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1rem;
-      margin-top: 1.2rem;
+      margin-top: 1rem;
     }
     .gift-card {
       background: #faf8fc;
@@ -162,7 +299,7 @@
     .gift-card.opened { background: #fff; border-color: var(--violet); }
     .gift-card.opened .gift-reveal { display: block; }
 
-    /* TAB 2: SINCERE APOLOGY (NO PRESSURE) */
+    /* TAB 3: APOLOGY */
     .apology-box {
       background: linear-gradient(to bottom right, #faf5ff, #fdf2f8);
       border: 1px solid #e9d5ff;
@@ -184,7 +321,7 @@
     .acknowledge-zone {
       text-align: center;
       margin-top: 1.5rem;
-      padding: 1.2rem;
+      padding: 1rem;
     }
     #apology-response {
       display: none;
@@ -192,71 +329,12 @@
       font-size: 1.05rem;
       font-weight: 600;
       color: var(--violet);
-      line-height: 1.6;
-    }
-
-    /* TAB 3: MEMORY VIDEO MAKER */
-    .studio-controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      background: #f8fafc;
-      padding: 1.2rem;
-      border-radius: 14px;
-      border: 1px solid #e2e8f0;
-      margin-bottom: 1.2rem;
-    }
-    .control-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--heading);
-      margin-bottom: 0.4rem;
-    }
-    .control-group input[type="file"],
-    .control-group select,
-    .control-group input[type="text"] {
-      width: 100%;
-      padding: 0.55rem;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      font-size: 0.9rem;
-    }
-    .canvas-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 640px;
-      margin: 0 auto 1.2rem;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #0f172a;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
-      aspect-ratio: 16 / 9;
-    }
-    #memoryCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .studio-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      justify-content: center;
-      margin-bottom: 1rem;
-    }
-    #studio-status {
-      text-align: center;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--violet);
-      min-height: 1.4rem;
     }
 
     @media (max-width: 560px) {
       .container { padding: 1.2rem; }
       header h1 { font-size: 1.55rem; }
+      .popup-bubble { max-width: 210px; font-size: 0.82rem; padding: 0.55rem 0.85rem; }
     }
   </style>
 </head>
@@ -267,24 +345,55 @@
     <p>No pressure, no expectations—just gratitude and an honest apology</p>
   </header>
 
+  <div class="music-bar">
+    <span>🎹 Gentle Piano Soundtrack</span>
+    <button type="button" class="music-toggle" id="musicBtn" onclick="togglePianoMusic()">▶️ Play Music</button>
+  </div>
+
   <nav class="tabs">
-    <button type="button" class="tab-btn active" data-target="gratitude">🌷 Little Notes</button>
+    <button type="button" class="tab-btn active" data-target="slideshow">🖼️ Memories & Messages</button>
+    <button type="button" class="tab-btn" data-target="gratitude">🌷 Little Notes</button>
     <button type="button" class="tab-btn" data-target="apology">💜 My Apology</button>
-    <button type="button" class="tab-btn" data-target="videomaker">🎬 Memory Video</button>
   </nav>
 
   <main class="container">
 
-    <!-- PAGE 1: GRATITUDE & LITTLE NOTES -->
-    <section id="gratitude" class="tab-content active">
-      <div class="hero-banner">
-        <h3>Thank You for the Memories, My Dear 🌷</h3>
-        <p>Even though things have changed between us, today still reminds me how grateful I am for the time we shared. Whenever you're ready, you can tap each card below.</p>
-        <br>
-        <button type="button" class="btn btn-outline" onclick="launchPetals()">🌸 Send Gentle Petals</button>
+    <!-- PAGE 1: PHOTO SLIDESHOW WITH POP-UP MESSAGES -->
+    <section id="slideshow" class="tab-content active">
+      <h2>Our Memories, My Dear 🌷</h2>
+      <p class="intro">Upload your pictures below—they will play automatically with heartfelt pop-up messages and soft piano music.</p>
+
+      <div class="upload-strip">
+        <label class="file-label">
+          📸 Select All Pictures
+          <input type="file" id="photoInput" accept="image/*" multiple />
+        </label>
+        <span id="photoStatus" style="font-size:0.88rem; color:#64748b;">Select multiple photos to begin the slideshow</span>
       </div>
 
-      <h2>Things I Want You to Know</h2>
+      <div class="slideshow-stage">
+        <div class="slide-bg" id="slideBg"></div>
+        <div class="empty-placeholder" id="emptyBox">
+          <span>🌷</span>
+          <p>Tap <strong>"Select All Pictures"</strong> above to start the slideshow with pop-up messages</p>
+        </div>
+        <img class="slide-img" id="slideImg" src="" alt="Memory" style="display:none;" />
+        <div class="popup-layer" id="popupLayer"></div>
+        <div class="bottom-caption">
+          <p id="mainCaption">Thinking of all our happy moments, my dear 💜</p>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button type="button" class="btn" id="slidePlayBtn" onclick="toggleSlideshow()">▶️ Start Slideshow & Music</button>
+        <button type="button" class="btn btn-outline" onclick="nextPhoto()">⏭️ Next Picture</button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: LITTLE NOTES -->
+    <section id="gratitude" class="tab-content">
+      <h2>Things I Want You to Know 🌷</h2>
+      <p class="intro">Tap each card whenever you feel ready.</p>
       <div class="surprise-grid">
         <div class="gift-card" onclick="openCard(this)">
           <span class="icon">🤍</span>
@@ -293,7 +402,6 @@
             Thank you for every laugh, every conversation, and all the patience you gave me. I will always cherish the good memories we built together.
           </div>
         </div>
-
         <div class="gift-card" onclick="openCard(this)">
           <span class="icon">🌿</span>
           <h4>Note #2: Your Peace</h4>
@@ -301,7 +409,6 @@
             I respect your space and your healing. You don't owe me an immediate reply or decision—your peace of mind comes first.
           </div>
         </div>
-
         <div class="gift-card" onclick="openCard(this)">
           <span class="icon">✨</span>
           <h4>Note #3: My Wish for You</h4>
@@ -309,18 +416,10 @@
             No matter what happens next, I genuinely wish you happiness, calm days, and everything good that you deserve in life, my dear.
           </div>
         </div>
-
-        <div class="gift-card" onclick="openCard(this)">
-          <span class="icon">🎞️</span>
-          <h4>Note #4: Our Moments</h4>
-          <div class="gift-reveal">
-            I put together a small space in the <strong>Memory Video</strong> tab to look back on our favorite photos with music, just to honor the good times.
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- PAGE 2: ACCOUNTABILITY & APOLOGY -->
+    <!-- PAGE 3: SINCERE APOLOGY -->
     <section id="apology" class="tab-content">
       <h2>I'm Truly Sorry, My Dear 💜</h2>
       <p class="intro">I made this space not to pressure you, but because you deserve a sincere apology without excuses.</p>
@@ -355,51 +454,187 @@
       </div>
     </section>
 
-    <!-- PAGE 3: AUTOMATIC VIDEO & MUSIC MEMORY MAKER -->
-    <section id="videomaker" class="tab-content">
-      <h2>Memory Tribute Video Maker 🎬🎶</h2>
-      <p class="intro">Upload photos and a meaningful song to create a gentle tribute video of your favorite moments.</p>
-
-      <div class="studio-controls">
-        <div class="control-group">
-          <label>1. Upload Photos (Multiple)</label>
-          <input type="file" id="photoInput" accept="image/*" multiple />
-        </div>
-        <div class="control-group">
-          <label>2. Upload Background Music (MP3/M4A)</label>
-          <input type="file" id="audioInput" accept="audio/*" />
-        </div>
-        <div class="control-group">
-          <label>3. Visual Effect</label>
-          <select id="effectSelect">
-            <option value="petals">Falling Tulips & Violet Petals 🌷</option>
-            <option value="kenburns">Gentle Zoom & Soft Glow ✨</option>
-            <option value="hearts">Floating Hearts & Sparkles 💜</option>
-          </select>
-        </div>
-        <div class="control-group">
-          <label>4. Overlay Caption Text</label>
-          <input type="text" id="captionInput" value="Thank You for the Memories, My Dear 🌷" />
-        </div>
-      </div>
-
-      <div class="canvas-wrapper">
-        <canvas id="memoryCanvas" width="1280" height="720"></canvas>
-      </div>
-
-      <div class="studio-actions">
-        <button type="button" class="btn" onclick="startSlideshow(false)">▶️ Play Preview</button>
-        <button type="button" class="btn btn-rose" onclick="startSlideshow(true)">⏺️ Generate & Download Video</button>
-        <button type="button" class="btn btn-outline" onclick="stopSlideshow()">⏹️ Stop</button>
-      </div>
-      <div id="studio-status">Upload at least 1 photo above to create your memory video.</div>
-      <audio id="bgAudio" crossorigin="anonymous"></audio>
-    </section>
-
   </main>
 
   <script>
-    // Tab Navigation
+    // =========================================================================
+    // 1. BUILT-IN EMOTIONAL PIANO SOUNDTRACK (NO EXTERNAL LINK NEEDED)
+    // =========================================================================
+    let audioCtx = null;
+    let musicPlaying = false;
+    let pianoTimer = null;
+    let noteStep = 0;
+
+    // Gentle nostalgic arpeggio chord progression (Am - F - C - G)
+    const chords = [
+      [220.00, 261.63, 329.63, 392.00], // Am7
+      [174.61, 220.00, 261.63, 329.63], // Fmaj7
+      [130.81, 196.00, 246.94, 329.63], // Cmaj7
+      [196.00, 246.94, 293.66, 392.00]  // G6
+    ];
+
+    function playSoftNote(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 2.9);
+    }
+
+    function startPianoMusic() {
+      if (musicPlaying) return;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      musicPlaying = true;
+      document.getElementById('musicBtn').innerText = '⏸️ Pause Music';
+
+      pianoTimer = setInterval(() => {
+        const chord = chords[Math.floor(noteStep / 4) % chords.length];
+        const freq = chord[noteStep % 4];
+        playSoftNote(freq);
+        noteStep++;
+      }, 650);
+    }
+
+    function stopPianoMusic() {
+      musicPlaying = false;
+      clearInterval(pianoTimer);
+      document.getElementById('musicBtn').innerText = '▶️ Play Music';
+    }
+
+    function togglePianoMusic() {
+      if (musicPlaying) stopPianoMusic();
+      else startPianoMusic();
+    }
+
+    // =========================================================================
+    // 2. SLIDESHOW & POP-UP HEARTFELT MESSAGES
+    // =========================================================================
+    const popupMessages = [
+      "I still smile whenever I remember this moment, my dear. 🌷",
+      "I'm truly sorry for the times I let you down. 💜",
+      "Thank you for every laugh and memory we shared. ✨",
+      "You deserved more patience and understanding from me. 🥺",
+      "No pressure at all—I just wanted to honor our good times. 🌸",
+      "Wishing you peace, happiness, and gentle days ahead. 🤍",
+      "Every picture here reminds me how lucky I was to know you. 🌷",
+      "I will always cherish what we had, my dear. 💜"
+    ];
+
+    const bottomCaptions = [
+      "Thank you for the memories we shared, my dear 🌷",
+      "I am deeply sorry for my mistakes and the hurt I caused 💜",
+      "You will always have my gratitude and best wishes ✨",
+      "Take all the time and space your heart needs 🌸"
+    ];
+
+    let photos = [];
+    let currentPhotoIdx = 0;
+    let slideRunning = false;
+    let slideInterval = null;
+    let popupInterval = null;
+    let msgCounter = 0;
+
+    const slideImg = document.getElementById('slideImg');
+    const slideBg = document.getElementById('slideBg');
+    const emptyBox = document.getElementById('emptyBox');
+    const mainCaption = document.getElementById('mainCaption');
+    const popupLayer = document.getElementById('popupLayer');
+    const slidePlayBtn = document.getElementById('slidePlayBtn');
+
+    document.getElementById('photoInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+
+      photos = files.map(f => URL.createObjectURL(f));
+      emptyBox.style.display = 'none';
+      slideImg.style.display = 'block';
+      document.getElementById('photoStatus').innerText = `✅ ${photos.length} pictures loaded!`;
+
+      currentPhotoIdx = 0;
+      if (!slideRunning) {
+        toggleSlideshow();
+      } else {
+        displayPhoto(0);
+      }
+    });
+
+    function displayPhoto(idx) {
+      if (!photos.length) return;
+      currentPhotoIdx = (idx + photos.length) % photos.length;
+      const url = photos[currentPhotoIdx];
+
+      slideImg.classList.remove('active');
+      setTimeout(() => {
+        slideImg.src = url;
+        slideBg.style.backgroundImage = `url('${url}')`;
+        mainCaption.innerText = bottomCaptions[currentPhotoIdx % bottomCaptions.length];
+        slideImg.classList.add('active');
+      }, 250);
+    }
+
+    function spawnPopupMessage() {
+      const bubble = document.createElement('div');
+      bubble.className = 'popup-bubble';
+      bubble.innerText = popupMessages[msgCounter % popupMessages.length];
+      msgCounter++;
+
+      // Alternate left/right and top/middle positions so photos stay visible
+      const isLeft = msgCounter % 2 === 0;
+      const topPos = 10 + Math.floor(Math.random() * 48);
+      bubble.style.top = topPos + '%';
+      if (isLeft) bubble.style.left = '4%';
+      else bubble.style.right = '4%';
+
+      popupLayer.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 5200);
+    }
+
+    function toggleSlideshow() {
+      if (!photos.length) {
+        document.getElementById('photoStatus').innerText = '⚠️ Please select your pictures first!';
+        return;
+      }
+
+      if (slideRunning) {
+        slideRunning = false;
+        clearInterval(slideInterval);
+        clearInterval(popupInterval);
+        slidePlayBtn.innerText = '▶️ Resume Slideshow';
+      } else {
+        slideRunning = true;
+        startPianoMusic();
+        displayPhoto(currentPhotoIdx);
+        spawnPopupMessage();
+        slidePlayBtn.innerText = '⏸️ Pause Slideshow';
+
+        slideInterval = setInterval(() => displayPhoto(currentPhotoIdx + 1), 4800);
+        popupInterval = setInterval(spawnPopupMessage, 2800);
+      }
+    }
+
+    function nextPhoto() {
+      if (!photos.length) return;
+      displayPhoto(currentPhotoIdx + 1);
+      spawnPopupMessage();
+    }
+
+    // =========================================================================
+    // 3. TABS & CARD INTERACTIONS
+    // =========================================================================
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -409,7 +644,6 @@
       });
     });
 
-    // Gentle Falling Petals Effect
     function spawnFalling(emojis, count) {
       for (let i = 0; i < count; i++) {
         setTimeout(() => {
@@ -424,11 +658,6 @@
       }
     }
 
-    function launchPetals() {
-      spawnFalling(['🌷', '🌸', '💜', '✨'], 20);
-    }
-
-    // Note Card Reveal
     function openCard(card) {
       if (!card.classList.contains('opened')) {
         card.classList.add('opened');
@@ -436,233 +665,10 @@
       }
     }
 
-    // Respectful Acknowledgment Trigger
     function acknowledgeNote() {
       document.getElementById('apology-response').style.display = 'block';
       document.getElementById('read-btn').style.display = 'none';
       spawnFalling(['🌷', '💜', '✨'], 18);
-    }
-
-    // ==========================================
-    // AUTOMATIC VIDEO & MUSIC MEMORY MAKER
-    // ==========================================
-    const canvas = document.getElementById('memoryCanvas');
-    const ctx = canvas.getContext('2d');
-    const bgAudio = document.getElementById('bgAudio');
-    const statusEl = document.getElementById('studio-status');
-
-    let loadedImages = [];
-    let animFrameId = null;
-    let mediaRecorder = null;
-    let recordedChunks = [];
-    let particles = [];
-
-    function drawPlaceholder() {
-      ctx.fillStyle = '#1e1b4b';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#e9d5ff';
-      ctx.font = 'bold 40px Segoe UI, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Memory Video Preview 🌷', canvas.width / 2, canvas.height / 2 - 15);
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = '24px Segoe UI, sans-serif';
-      ctx.fillText('Upload photos & music above, then press Play or Generate Video', canvas.width / 2, canvas.height / 2 + 35);
-    }
-    drawPlaceholder();
-
-    document.getElementById('photoInput').addEventListener('change', (e) => {
-      const files = Array.from(e.target.files);
-      if (!files.length) return;
-      loadedImages = [];
-      let count = 0;
-
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            loadedImages.push(img);
-            count++;
-            if (count === files.length) {
-              statusEl.innerText = `✅ ${loadedImages.length} photo(s) ready! Add music (optional) and click Play or Generate Video.`;
-              drawSingleSlide(loadedImages[0], 0, 1);
-            }
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    });
-
-    document.getElementById('audioInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (file) {
-        bgAudio.src = URL.createObjectURL(file);
-        statusEl.innerText = `🎶 Music loaded: ${file.name}`;
-      }
-    });
-
-    function initParticles(effectType) {
-      particles = [];
-      const icons = effectType === 'petals' ? ['🌷', '🌸', '💜'] : (effectType === 'hearts' ? ['💜', '💖', '✨'] : ['✨', '💫']);
-      for (let i = 0; i < 24; i++) {
-        particles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          speedY: 1.2 + Math.random() * 2,
-          speedX: (Math.random() - 0.5) * 1.2,
-          size: 24 + Math.random() * 20,
-          icon: icons[Math.floor(Math.random() * icons.length)]
-        });
-      }
-    }
-
-    function drawSingleSlide(img, progress, alpha) {
-      ctx.save();
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.globalAlpha = 0.35 * alpha;
-      ctx.drawImage(img, -40, -40, canvas.width + 80, canvas.height + 80);
-
-      const scale = 1 + progress * 0.1;
-      const imgRatio = img.width / img.height;
-      const canvasRatio = canvas.width / canvas.height;
-      let drawW, drawH;
-
-      if (imgRatio > canvasRatio) {
-        drawW = canvas.width * 0.88;
-        drawH = drawW / imgRatio;
-      } else {
-        drawH = canvas.height * 0.88;
-        drawW = drawH * imgRatio;
-      }
-
-      drawW *= scale;
-      drawH *= scale;
-      const x = (canvas.width - drawW) / 2;
-      const y = (canvas.height - drawH) / 2;
-
-      ctx.globalAlpha = alpha;
-      ctx.shadowColor = 'rgba(0,0,0,0.6)';
-      ctx.shadowBlur = 25;
-      ctx.drawImage(img, x, y, drawW, drawH);
-      ctx.restore();
-
-      const effectType = document.getElementById('effectSelect').value;
-      ctx.font = '30px serif';
-      particles.forEach(p => {
-        ctx.fillText(p.icon, p.x, p.y);
-        if (effectType === 'petals') {
-          p.y += p.speedY;
-          p.x += Math.sin(p.y * 0.02) * 1.3;
-          if (p.y > canvas.height + 30) { p.y = -20; p.x = Math.random() * canvas.width; }
-        } else {
-          p.y -= p.speedY;
-          p.x += p.speedX;
-          if (p.y < -30) { p.y = canvas.height + 20; p.x = Math.random() * canvas.width; }
-        }
-      });
-
-      const caption = document.getElementById('captionInput').value.trim();
-      if (caption) {
-        ctx.save();
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
-        ctx.fillRect(0, canvas.height - 85, canvas.width, 85);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '600 32px Segoe UI, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(caption, canvas.width / 2, canvas.height - 32);
-        ctx.restore();
-      }
-    }
-
-    function stopSlideshow() {
-      if (animFrameId) cancelAnimationFrame(animFrameId);
-      bgAudio.pause();
-      bgAudio.currentTime = 0;
-      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-        mediaRecorder.stop();
-      }
-    }
-
-    function startSlideshow(recordVideo) {
-      if (!loadedImages.length) {
-        statusEl.innerText = '⚠️ Please upload at least 1 photo first!';
-        return;
-      }
-      stopSlideshow();
-      initParticles(document.getElementById('effectSelect').value);
-
-      const slideDuration = 3800;
-      const totalDuration = loadedImages.length * slideDuration;
-      const startTime = performance.now();
-
-      if (recordVideo) {
-        recordedChunks = [];
-        const canvasStream = canvas.captureStream(30);
-        let combinedStream = canvasStream;
-
-        if (bgAudio.src) {
-          try {
-            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const source = audioCtx.createMediaElementSource(bgAudio);
-            const dest = audioCtx.createMediaStreamDestination();
-            source.connect(dest);
-            source.connect(audioCtx.destination);
-            combinedStream = new MediaStream([
-              ...canvasStream.getVideoTracks(),
-              ...dest.stream.getAudioTracks()
-            ]);
-          } catch (err) {
-            console.log('Audio stream fallback to video only:', err);
-          }
-        }
-
-        mediaRecorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm' });
-        mediaRecorder.ondataavailable = (e) => {
-          if (e.data.size > 0) recordedChunks.push(e.data);
-        };
-        mediaRecorder.onstop = () => {
-          const blob = new Blob(recordedChunks, { type: 'video/webm' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'Memories-My-Dear.webm';
-          a.click();
-          statusEl.innerText = '✅ Video downloaded! Check your Downloads folder.';
-        };
-        mediaRecorder.start();
-        statusEl.innerText = '⏺️ Recording your video... Please wait until it finishes.';
-      } else {
-        statusEl.innerText = '▶️ Playing slideshow...';
-      }
-
-      if (bgAudio.src) {
-        bgAudio.play().catch(() => {});
-      }
-
-      function renderLoop(now) {
-        const elapsed = now - startTime;
-        if (elapsed >= totalDuration) {
-          stopSlideshow();
-          if (!recordVideo) statusEl.innerText = '✨ Slideshow finished! Click Play again or Generate & Download Video.';
-          return;
-        }
-
-        const slideIndex = Math.floor(elapsed / slideDuration);
-        const slideElapsed = elapsed % slideDuration;
-        const progress = slideElapsed / slideDuration;
-
-        let alpha = 1;
-        if (slideElapsed < 450) alpha = slideElapsed / 450;
-        else if (slideElapsed > slideDuration - 450) alpha = (slideDuration - slideElapsed) / 450;
-
-        drawSingleSlide(loadedImages[slideIndex], progress, Math.max(0, Math.min(1, alpha)));
-        animFrameId = requestAnimationFrame(renderLoop);
-      }
-
-      animFrameId = requestAnimationFrame(renderLoop);
     }
   </script>
 </body>
