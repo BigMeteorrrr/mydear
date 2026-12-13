@@ -40,7 +40,7 @@
       to { transform: translateY(110vh) rotate(360deg); opacity: 0.15; }
     }
 
-    header { text-align: center; margin-bottom: 1.2rem; }
+    header { text-align: center; margin-bottom: 1rem; }
     header h1 { color: var(--heading); font-size: 1.9rem; margin-bottom: 0.3rem; }
     header p { color: #64748b; font-size: 0.95rem; }
 
@@ -145,43 +145,43 @@
     }
     .btn-outline:hover { background: var(--violet-light); }
 
-    /* TAB 1: SLIDESHOW WITH POP-UP MESSAGES */
-    .upload-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      justify-content: center;
-      align-items: center;
-      background: #f8fafc;
-      border: 1px dashed #c4b5fd;
-      border-radius: 14px;
-      padding: 0.9rem;
-      margin-bottom: 1.2rem;
-    }
-    .file-label {
-      background: #fff;
-      border: 2px solid var(--violet);
-      color: var(--violet);
-      padding: 0.55rem 1.2rem;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .file-label:hover { background: var(--violet); color: #fff; }
-    .file-label input[type="file"] { display: none; }
-
+    /* TAB 1: PRE-LOADED SLIDESHOW WITH POP-UP MESSAGES */
     .slideshow-stage {
       position: relative;
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto 1.2rem;
       border-radius: 18px;
       overflow: hidden;
       background: #0f172a;
       aspect-ratio: 16 / 10;
       box-shadow: 0 15px 35px rgba(15, 23, 42, 0.22);
+    }
+    .slide-counter {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 6;
+      background: rgba(15, 23, 42, 0.65);
+      color: #f3e8ff;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+    .msg-counter {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      z-index: 6;
+      background: rgba(109, 40, 217, 0.75);
+      color: #ffffff;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
     }
     .slide-bg {
       position: absolute;
@@ -205,19 +205,6 @@
       opacity: 1;
       transform: scale(1.07);
     }
-    .empty-placeholder {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #f3e8ff;
-      text-align: center;
-      padding: 1.5rem;
-    }
-    .empty-placeholder span { font-size: 2.8rem; margin-bottom: 0.6rem; }
 
     /* Pop-up Floating Messages inside Slideshow */
     .popup-layer {
@@ -229,22 +216,45 @@
     }
     .popup-bubble {
       position: absolute;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
       color: #1e293b;
-      padding: 0.7rem 1.1rem;
+      padding: 0.75rem 1.1rem;
       border-radius: 16px;
       font-size: 0.9rem;
       font-weight: 600;
-      max-width: 260px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
-      border-left: 4px solid var(--violet);
-      animation: popFloat 5.2s ease-in-out forwards;
+      max-width: 270px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+      animation: popFloat 5.6s ease-in-out forwards;
+      line-height: 1.45;
     }
+    .popup-tag {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 0.2rem;
+      font-weight: 800;
+    }
+    .type-apology { border-left: 4px solid #7c3aed; }
+    .type-apology .popup-tag { color: #7c3aed; }
+
+    .type-gratitude { border-left: 4px solid #db2777; }
+    .type-gratitude .popup-tag { color: #db2777; }
+
+    .type-memory { border-left: 4px solid #2563eb; }
+    .type-memory .popup-tag { color: #2563eb; }
+
+    .type-wish { border-left: 4px solid #059669; }
+    .type-wish .popup-tag { color: #059669; }
+
+    .type-reflection { border-left: 4px solid #d97706; }
+    .type-reflection .popup-tag { color: #d97706; }
+
     @keyframes popFloat {
       0% { opacity: 0; transform: translateY(18px) scale(0.92); }
-      15% { opacity: 1; transform: translateY(0) scale(1); }
-      82% { opacity: 1; transform: translateY(-10px) scale(1); }
+      14% { opacity: 1; transform: translateY(0) scale(1); }
+      84% { opacity: 1; transform: translateY(-10px) scale(1); }
       100% { opacity: 0; transform: translateY(-22px) scale(0.96); }
     }
 
@@ -254,8 +264,8 @@
       left: 0;
       right: 0;
       z-index: 5;
-      background: linear-gradient(transparent, rgba(15, 23, 42, 0.9));
-      padding: 2rem 1rem 0.9rem;
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.92));
+      padding: 2.2rem 1rem 0.9rem;
       text-align: center;
       color: #fff;
     }
@@ -334,7 +344,7 @@
     @media (max-width: 560px) {
       .container { padding: 1.2rem; }
       header h1 { font-size: 1.55rem; }
-      .popup-bubble { max-width: 210px; font-size: 0.82rem; padding: 0.55rem 0.85rem; }
+      .popup-bubble { max-width: 215px; font-size: 0.82rem; padding: 0.6rem 0.9rem; }
     }
   </style>
 </head>
@@ -358,26 +368,16 @@
 
   <main class="container">
 
-    <!-- PAGE 1: PHOTO SLIDESHOW WITH POP-UP MESSAGES -->
+    <!-- PAGE 1: 20 PRE-LOADED PICTURES LOOPING UNTIL ALL 35 MESSAGES APPEAR -->
     <section id="slideshow" class="tab-content active">
       <h2>Our Memories, My Dear 🌷</h2>
-      <p class="intro">Upload your pictures below—they will play automatically with heartfelt pop-up messages and soft piano music.</p>
-
-      <div class="upload-strip">
-        <label class="file-label">
-          📸 Select All Pictures
-          <input type="file" id="photoInput" accept="image/*" multiple />
-        </label>
-        <span id="photoStatus" style="font-size:0.88rem; color:#64748b;">Select multiple photos to begin the slideshow</span>
-      </div>
+      <p class="intro">The pictures will loop gently until every single message has been shared with you. Tap the music button above anytime for soft piano music.</p>
 
       <div class="slideshow-stage">
+        <div class="msg-counter" id="msgCounter">Note 1 / 35</div>
+        <div class="slide-counter" id="slideCounter">Photo 1 / 20</div>
         <div class="slide-bg" id="slideBg"></div>
-        <div class="empty-placeholder" id="emptyBox">
-          <span>🌷</span>
-          <p>Tap <strong>"Select All Pictures"</strong> above to start the slideshow with pop-up messages</p>
-        </div>
-        <img class="slide-img" id="slideImg" src="" alt="Memory" style="display:none;" />
+        <img class="slide-img" id="slideImg" src="" alt="Our Memory" />
         <div class="popup-layer" id="popupLayer"></div>
         <div class="bottom-caption">
           <p id="mainCaption">Thinking of all our happy moments, my dear 💜</p>
@@ -385,8 +385,9 @@
       </div>
 
       <div class="controls-row">
-        <button type="button" class="btn" id="slidePlayBtn" onclick="toggleSlideshow()">▶️ Start Slideshow & Music</button>
+        <button type="button" class="btn" id="slidePlayBtn" onclick="toggleSlideshow()">⏸️ Pause Slideshow</button>
         <button type="button" class="btn btn-outline" onclick="nextPhoto()">⏭️ Next Picture</button>
+        <button type="button" class="btn btn-outline" onclick="spawnPopupMessage()">💬 Next Note</button>
       </div>
     </section>
 
@@ -458,14 +459,86 @@
 
   <script>
     // =========================================================================
-    // 1. BUILT-IN EMOTIONAL PIANO SOUNDTRACK (NO EXTERNAL LINK NEEDED)
+    // 1. ALL 20 PRE-LOADED PICTURES (Name your files pic1.jpg to pic20.jpg)
+    // =========================================================================
+    const preloadedPhotos = [
+      { src: "pic1.jpg",  caption: "Every smile of yours made my days brighter, my dear 🌷" },
+      { src: "pic2.jpg",  caption: "Thank you for all the laughter and quiet moments we shared ✨" },
+      { src: "pic3.jpg",  caption: "I am deeply sorry for the times I let you down 💜" },
+      { src: "pic4.jpg",  caption: "Even the simplest days with you felt unforgettable 🌸" },
+      { src: "pic5.jpg",  caption: "You deserved patience, gentleness, and my very best 🤍" },
+      { src: "pic6.jpg",  caption: "Looking back at this still brings a quiet smile to my face 🌷" },
+      { src: "pic7.jpg",  caption: "Thank you for every bit of warmth and care you gave me ✨" },
+      { src: "pic8.jpg",  caption: "I own my mistakes completely, without any excuses 💜" },
+      { src: "pic9.jpg",  caption: "Your happiness and peace of mind will always matter to me 🌿" },
+      { src: "pic10.jpg", caption: "Halfway through these memories, and every single one means the world 🌷" },
+      { src: "pic11.jpg", caption: "Thank you for teaching me how to listen and care more deeply 🤍" },
+      { src: "pic12.jpg", caption: "I truly regret every moment my actions caused you stress 🥺" },
+      { src: "pic13.jpg", caption: "No pressure at all—take all the space and time you need 🌸" },
+      { src: "pic14.jpg", caption: "I will always be grateful that our paths crossed, my dear ✨" },
+      { src: "pic15.jpg", caption: "Seeing you genuinely happy was always my favorite view 💜" },
+      { src: "pic16.jpg", caption: "Time moves forward, but the good memories stay warm in my heart 🌷" },
+      { src: "pic17.jpg", caption: "Wishing you calm mornings, restful nights, and gentle days 🌿" },
+      { src: "pic18.jpg", caption: "Thank you for believing in me even when I fell short 🤍" },
+      { src: "pic19.jpg", caption: "You deserve every good thing this life has to offer, my dear ✨" },
+      { src: "pic20.jpg", caption: "Thank you for everything, my dear—always wishing you peace 🌷💜" }
+    ];
+
+    // =========================================================================
+    // 2. 35 VARIED POP-UP MESSAGES (5 Distinct Themes)
+    // =========================================================================
+    const variedPopups = [
+      { type: "apology", tag: "💜 Sincere Apology", text: "I'm truly sorry for the times I hurt you or made you feel unheard, my dear." },
+      { type: "memory", tag: "📸 Favorite Memory", text: "I still catch myself smiling whenever I think back on this moment with you. 🌷" },
+      { type: "gratitude", tag: "🤍 Deep Gratitude", text: "Thank you for every ounce of patience, warmth, and kindness you gave me." },
+      { type: "wish", tag: "🌿 Gentle Wish", text: "No pressure at all—your peace of mind and healing matter most right now." },
+      { type: "reflection", tag: "✨ What I Learned", text: "You taught me that love means listening calmly even when things are hard." },
+
+      { type: "apology", tag: "🥺 Full Accountability", text: "You deserved someone calmer and more understanding. I own my mistakes completely." },
+      { type: "memory", tag: "🌸 Little Moments", text: "Even the simplest, quietest days with you felt special just because you were there." },
+      { type: "gratitude", tag: "🌷 Always Thankful", text: "Meeting you and sharing our story is something I will always be grateful for." },
+      { type: "wish", tag: "💫 Wishing You Well", text: "I genuinely hope your days are filled with calm, comfort, and real happiness." },
+      { type: "reflection", tag: "🌱 Growing Better", text: "Taking time apart made me realize how much patience and empathy truly matter." },
+
+      { type: "apology", tag: "💜 No Excuses", text: "I'm not asking you to forget the pain—I just wanted to apologize honestly." },
+      { type: "memory", tag: "😊 Your Smile", text: "Seeing you genuinely happy was always my favorite part of every day, my dear." },
+      { type: "gratitude", tag: "🤍 Appreciation", text: "Thank you for the effort you put into us and for caring the way you did." },
+      { type: "wish", tag: "🌿 Take Your Time", text: "Take all the space you need, my dear. I will always respect your boundaries." },
+      { type: "reflection", tag: "💭 Honest Thought", text: "Pride never solves anything—I wish I had chosen gentleness over stubbornness." },
+
+      { type: "apology", tag: "🥺 Deep Regret", text: "It hurts knowing my actions caused you stress when all I wanted was your peace." },
+      { type: "memory", tag: "✨ Unforgettable", text: "Time moves forward, but the good memories we built will always stay warm in my heart." },
+      { type: "gratitude", tag: "🌸 Thank You", text: "Thank you for believing in the good in me even on the days I fell short." },
+      { type: "wish", tag: "🌷 Peace for You", text: "Whenever life feels heavy, remember you deserve every good thing in this world." },
+      { type: "reflection", tag: "🌱 Quiet Promise", text: "Whether our paths cross again or not, I'm committed to becoming a better person." },
+
+      { type: "apology", tag: "💜 From the Heart", text: "I'm sorry for the words I didn't say right and the times I let frustration win." },
+      { type: "memory", tag: "📸 Looking Back", text: "Every photo here reminds me how lucky I was to share those chapters with you." },
+      { type: "gratitude", tag: "🤍 Grateful Heart", text: "You brought so much light and sincerity into my life, my dear." },
+      { type: "wish", tag: "💫 Bright Days Ahead", text: "I hope you always find reasons to smile just like you did in these pictures." },
+      { type: "reflection", tag: "✨ True Care", text: "Caring about someone means wanting them to be happy—even if they need space." },
+
+      { type: "apology", tag: "🥺 I'm Sorry", text: "For every tear or heavy sigh I caused you, I am truly, deeply sorry, my dear." },
+      { type: "memory", tag: "🌷 Warmth", text: "I will always look back on our happy days with fondness and zero bitterness." },
+      { type: "gratitude", tag: "🌸 Your Kindness", text: "Thank you for all the small ways you showed you cared—I never took them lightly." },
+      { type: "wish", tag: "🌿 Stay Safe & Well", text: "Please take good care of yourself, rest well, and protect your peace, my dear." },
+      { type: "reflection", tag: "💭 Gratitude Over Pain", text: "Even though things ended, I'm still glad I got to know your heart." },
+
+      { type: "apology", tag: "💜 Sincere Note", text: "You never deserved to feel second-best or misunderstood. I'm sorry for my shortcomings." },
+      { type: "memory", tag: "✨ Golden Days", text: "Thank you for giving me memories that will always bring a quiet smile to my face." },
+      { type: "gratitude", tag: "🤍 Forever Appreciated", text: "You helped me see things I needed to fix in myself, and I thank you for that." },
+      { type: "wish", tag: "🌷 Only the Best", text: "Wishing you gentle mornings, peaceful nights, and a heart full of joy, my dear." },
+      { type: "reflection", tag: "💫 Closing Thought", text: "No matter what tomorrow brings, thank you for being such a meaningful part of my life." }
+    ];
+
+    // =========================================================================
+    // 3. BUILT-IN EMOTIONAL PIANO SOUNDTRACK
     // =========================================================================
     let audioCtx = null;
     let musicPlaying = false;
     let pianoTimer = null;
     let noteStep = 0;
 
-    // Gentle nostalgic arpeggio chord progression (Am - F - C - G)
     const chords = [
       [220.00, 261.63, 329.63, 392.00], // Am7
       [174.61, 220.00, 261.63, 329.63], // Fmaj7
@@ -520,92 +593,113 @@
       else startPianoMusic();
     }
 
-    // =========================================================================
-    // 2. SLIDESHOW & POP-UP HEARTFELT MESSAGES
-    // =========================================================================
-    const popupMessages = [
-      "I still smile whenever I remember this moment, my dear. 🌷",
-      "I'm truly sorry for the times I let you down. 💜",
-      "Thank you for every laugh and memory we shared. ✨",
-      "You deserved more patience and understanding from me. 🥺",
-      "No pressure at all—I just wanted to honor our good times. 🌸",
-      "Wishing you peace, happiness, and gentle days ahead. 🤍",
-      "Every picture here reminds me how lucky I was to know you. 🌷",
-      "I will always cherish what we had, my dear. 💜"
-    ];
+    document.body.addEventListener('click', () => {
+      if (!musicPlaying) startPianoMusic();
+    }, { once: true });
 
-    const bottomCaptions = [
-      "Thank you for the memories we shared, my dear 🌷",
-      "I am deeply sorry for my mistakes and the hurt I caused 💜",
-      "You will always have my gratitude and best wishes ✨",
-      "Take all the time and space your heart needs 🌸"
-    ];
-
-    let photos = [];
+    // =========================================================================
+    // 4. LOOPING SLIDESHOW UNTIL ALL 35 POP-UP MESSAGES APPEAR
+    // =========================================================================
     let currentPhotoIdx = 0;
-    let slideRunning = false;
+    let slideRunning = true;
+    let isFinished = false;
     let slideInterval = null;
     let popupInterval = null;
     let msgCounter = 0;
 
     const slideImg = document.getElementById('slideImg');
     const slideBg = document.getElementById('slideBg');
-    const emptyBox = document.getElementById('emptyBox');
+    const slideCounter = document.getElementById('slideCounter');
+    const msgCounterEl = document.getElementById('msgCounter');
     const mainCaption = document.getElementById('mainCaption');
     const popupLayer = document.getElementById('popupLayer');
     const slidePlayBtn = document.getElementById('slidePlayBtn');
 
-    document.getElementById('photoInput').addEventListener('change', (e) => {
-      const files = Array.from(e.target.files);
-      if (!files.length) return;
-
-      photos = files.map(f => URL.createObjectURL(f));
-      emptyBox.style.display = 'none';
-      slideImg.style.display = 'block';
-      document.getElementById('photoStatus').innerText = `✅ ${photos.length} pictures loaded!`;
-
-      currentPhotoIdx = 0;
-      if (!slideRunning) {
-        toggleSlideshow();
-      } else {
-        displayPhoto(0);
-      }
-    });
+    function getFallbackArt(index) {
+      const svg = `<svg xmlns="http://w3.org" width="800" height="500">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3b0764"/><stop offset="100%" stop-color="#831843"/>
+        </linearGradient></defs>
+        <rect width="100%" height="100%" fill="url(#g)"/>
+        <text x="50%" y="46%" fill="#f5d0fe" font-family="Segoe UI, sans-serif" font-size="30" font-weight="bold" text-anchor="middle">Memory #${index + 1} of 20 🌷</text>
+        <text x="50%" y="56%" fill="#fbcfe8" font-family="Segoe UI, sans-serif" font-size="18" text-anchor="middle">(Save ${preloadedPhotos[index].src} in your folder to display your photo here)</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
 
     function displayPhoto(idx) {
-      if (!photos.length) return;
-      currentPhotoIdx = (idx + photos.length) % photos.length;
-      const url = photos[currentPhotoIdx];
+      currentPhotoIdx = (idx + preloadedPhotos.length) % preloadedPhotos.length;
+      const item = preloadedPhotos[currentPhotoIdx];
+      slideCounter.innerText = `Photo ${currentPhotoIdx + 1} / ${preloadedPhotos.length}`;
 
       slideImg.classList.remove('active');
       setTimeout(() => {
-        slideImg.src = url;
-        slideBg.style.backgroundImage = `url('${url}')`;
-        mainCaption.innerText = bottomCaptions[currentPhotoIdx % bottomCaptions.length];
+        slideImg.onerror = () => {
+          const fallback = getFallbackArt(currentPhotoIdx);
+          slideImg.src = fallback;
+          slideBg.style.backgroundImage = `url('${fallback}')`;
+        };
+        slideImg.src = item.src;
+        slideBg.style.backgroundImage = `url('${item.src}')`;
+        mainCaption.innerText = item.caption;
         slideImg.classList.add('active');
       }, 250);
     }
 
-    function spawnPopupMessage() {
-      const bubble = document.createElement('div');
-      bubble.className = 'popup-bubble';
-      bubble.innerText = popupMessages[msgCounter % popupMessages.length];
-      msgCounter++;
+    function finishPresentation() {
+      clearInterval(popupInterval);
+      setTimeout(() => {
+        clearInterval(slideInterval);
+        slideRunning = false;
+        isFinished = true;
+        slidePlayBtn.innerText = '🔄 Replay Memories';
+        mainCaption.innerText = 'All 35 notes shared with love & gratitude, my dear 🌷💜';
+        spawnFalling(['🌷', '💜', '✨'], 14);
+      }, 5600);
+    }
 
-      // Alternate left/right and top/middle positions so photos stay visible
+    function spawnPopupMessage() {
+      if (msgCounter >= variedPopups.length) return;
+
+      const msg = variedPopups[msgCounter];
+      msgCounter++;
+      msgCounterEl.innerText = `Note ${msgCounter} / ${variedPopups.length}`;
+
+      const bubble = document.createElement('div');
+      bubble.className = `popup-bubble type-${msg.type}`;
+      bubble.innerHTML = `<span class="popup-tag">${msg.tag}</span>${msg.text}`;
+
       const isLeft = msgCounter % 2 === 0;
-      const topPos = 10 + Math.floor(Math.random() * 48);
+      const topPositions = [12, 26, 40, 54];
+      const topPos = topPositions[msgCounter % topPositions.length];
       bubble.style.top = topPos + '%';
       if (isLeft) bubble.style.left = '4%';
       else bubble.style.right = '4%';
 
       popupLayer.appendChild(bubble);
-      setTimeout(() => bubble.remove(), 5200);
+      setTimeout(() => bubble.remove(), 5600);
+
+      if (msgCounter >= variedPopups.length) {
+        finishPresentation();
+      }
+    }
+
+    function startAutoLoops() {
+      slideInterval = setInterval(() => displayPhoto(currentPhotoIdx + 1), 4800);
+      popupInterval = setInterval(spawnPopupMessage, 2500);
     }
 
     function toggleSlideshow() {
-      if (!photos.length) {
-        document.getElementById('photoStatus').innerText = '⚠️ Please select your pictures first!';
+      if (isFinished) {
+        // Continue from the exact photo index where it paused, while replaying the 35 messages
+        isFinished = false;
+        msgCounter = 0;
+        slideRunning = true;
+        startPianoMusic();
+        displayPhoto(currentPhotoIdx + 1);
+        spawnPopupMessage();
+        startAutoLoops();
+        slidePlayBtn.innerText = '⏸️ Pause Slideshow';
         return;
       }
 
@@ -617,23 +711,26 @@
       } else {
         slideRunning = true;
         startPianoMusic();
-        displayPhoto(currentPhotoIdx);
         spawnPopupMessage();
+        startAutoLoops();
         slidePlayBtn.innerText = '⏸️ Pause Slideshow';
-
-        slideInterval = setInterval(() => displayPhoto(currentPhotoIdx + 1), 4800);
-        popupInterval = setInterval(spawnPopupMessage, 2800);
       }
     }
 
     function nextPhoto() {
-      if (!photos.length) return;
       displayPhoto(currentPhotoIdx + 1);
-      spawnPopupMessage();
+      if (msgCounter < variedPopups.length) {
+        spawnPopupMessage();
+      }
     }
 
+    // Start immediately on page load
+    displayPhoto(0);
+    setTimeout(spawnPopupMessage, 700);
+    startAutoLoops();
+
     // =========================================================================
-    // 3. TABS & CARD INTERACTIONS
+    // 5. TABS & CARD INTERACTIONS
     // =========================================================================
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
