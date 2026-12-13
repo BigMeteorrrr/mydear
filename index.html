@@ -258,7 +258,7 @@
     .gift-card.opened { background: #fff; border-color: var(--violet); }
     .gift-card.opened .gift-reveal { display: block; }
 
-    /* TAB 3: SLIDESHOW WITH POP-UP MESSAGES (STARTS WHEN CLICKED) */
+    /* TAB 3: CONTINUOUS LOOP SLIDESHOW WITH POP-UP MESSAGES */
     .slideshow-stage {
       position: relative;
       width: 100%;
@@ -269,34 +269,6 @@
       background: #0f172a;
       aspect-ratio: 16 / 10;
       box-shadow: 0 15px 35px rgba(15, 23, 42, 0.22);
-    }
-    .slide-counter {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      z-index: 6;
-      background: rgba(15, 23, 42, 0.7);
-      color: #f3e8ff;
-      padding: 0.28rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
-    }
-    .msg-counter {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      z-index: 6;
-      background: rgba(109, 40, 217, 0.8);
-      color: #ffffff;
-      padding: 0.28rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
     }
     .slide-bg {
       position: absolute;
@@ -528,14 +500,12 @@
       </div>
     </section>
 
-    <!-- TAB 3: MEMORIES & MESSAGES (STARTS WHEN SHE CLICKS IT) -->
+    <!-- TAB 3: CONTINUOUS LOOP MEMORIES & MESSAGES (STARTS WHEN SHE CLICKS IT) -->
     <section id="slideshow" class="tab-content">
       <h2>Our Memories, My Dear 🌷</h2>
-      <p class="intro">Every picture and message will play through completely so nothing is missed. Tap the music button above anytime for soft piano music.</p>
+      <p class="intro">Every picture and message loops gently for as long as you want to watch. Tap the music button above anytime for soft piano music.</p>
 
       <div class="slideshow-stage">
-        <div class="msg-counter" id="msgCounter">Note 1 / 35</div>
-        <div class="slide-counter" id="slideCounter">Photo 1 / 20</div>
         <div class="slide-bg" id="slideBg"></div>
         <img class="slide-img" id="slideImg" src="" alt="Our Memory" />
         <div class="popup-layer" id="popupLayer"></div>
@@ -567,7 +537,7 @@
       { src: "pic7.jpeg",  caption: "Thank you for every bit of warmth and care you gave me ✨" },
       { src: "pic8.jpeg",  caption: "I own my mistakes completely, without any excuses 💜" },
       { src: "pic9.jpeg",  caption: "Your happiness and peace of mind will always matter to me 🌿" },
-      { src: "pic10.jpeg", caption: "Halfway through these memories, and every single one means the world 🌷" },
+      { src: "pic10.jpeg", caption: "Every single memory here means the world to me 🌷" },
       { src: "pic11.jpeg", caption: "Thank you for teaching me how to listen and care more deeply 🤍" },
       { src: "pic12.jpeg", caption: "I truly regret every moment my actions caused you stress 🥺" },
       { src: "pic13.jpeg", caption: "No pressure at all—take all the space and time you need 🌸" },
@@ -581,7 +551,7 @@
     ];
 
     // =========================================================================
-    // 2. 35 VARIED POP-UP MESSAGES (5 Distinct Themes)
+    // 2. 35 VARIED POP-UP MESSAGES (5 Distinct Themes - Continuous Loop)
     // =========================================================================
     const variedPopups = [
       { type: "apology", tag: "💜 Sincere Apology", text: "I'm truly sorry for the times I hurt you or made you feel unheard, my dear." },
@@ -693,22 +663,17 @@
     }
 
     // =========================================================================
-    // 4. PICTURES-PRIMARY LOOP (STARTS ONLY WHEN SHE CLICKS MEMORIES TAB)
+    // 4. CONTINUOUS LOOP SLIDESHOW (IMAGES & MESSAGES LOOP TOGETHER)
     // =========================================================================
     let slideshowHasStarted = false;
     let currentPhotoIdx = 0;
-    let photosShownCount = 0;
     let slideRunning = false;
-    let isFinished = false;
-    let allMessagesFinished = false;
     let slideInterval = null;
     let popupInterval = null;
     let msgCounter = 0;
 
     const slideImg = document.getElementById('slideImg');
     const slideBg = document.getElementById('slideBg');
-    const slideCounter = document.getElementById('slideCounter');
-    const msgCounterEl = document.getElementById('msgCounter');
     const mainCaption = document.getElementById('mainCaption');
     const popupLayer = document.getElementById('popupLayer');
     const slidePlayBtn = document.getElementById('slidePlayBtn');
@@ -719,28 +684,15 @@
           <stop offset="0%" stop-color="#3b0764"/><stop offset="100%" stop-color="#831843"/>
         </linearGradient></defs>
         <rect width="100%" height="100%" fill="url(#g)"/>
-        <text x="50%" y="46%" fill="#f5d0fe" font-family="-apple-system, sans-serif" font-size="30" font-weight="bold" text-anchor="middle">Memory #${index + 1} of 20 🌷</text>
+        <text x="50%" y="46%" fill="#f5d0fe" font-family="-apple-system, sans-serif" font-size="30" font-weight="bold" text-anchor="middle">Our Memory 🌷</text>
         <text x="50%" y="55%" fill="#fbcfe8" font-family="-apple-system, sans-serif" font-size="18" text-anchor="middle">(Save ${preloadedPhotos[index].src} in your folder to display your photo here)</text>
       </svg>`;
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
-    function completePresentation() {
-      if (isFinished) return;
-      clearInterval(slideInterval);
-      clearInterval(popupInterval);
-      slideRunning = false;
-      isFinished = true;
-      slidePlayBtn.innerText = '🔄 Replay Memories';
-      mainCaption.innerText = 'All 20 memories & 35 notes shared with love, my dear 🌷💜';
-      spawnFalling(['🌷', '💜', '✨'], 16);
-    }
-
     function displayPhoto(idx) {
       currentPhotoIdx = (idx + preloadedPhotos.length) % preloadedPhotos.length;
-      photosShownCount++;
       const item = preloadedPhotos[currentPhotoIdx];
-      slideCounter.innerText = `Photo ${currentPhotoIdx + 1} / ${preloadedPhotos.length}`;
 
       slideImg.classList.remove('active');
       setTimeout(() => {
@@ -756,28 +708,16 @@
       }, 250);
     }
 
-    function advanceSlideLoop() {
-      const onLastPhotoOfCycle = (currentPhotoIdx === preloadedPhotos.length - 1);
-      if (onLastPhotoOfCycle && photosShownCount >= preloadedPhotos.length && allMessagesFinished) {
-        completePresentation();
-        return;
-      }
-      displayPhoto(currentPhotoIdx + 1);
-    }
-
     function spawnPopupMessage() {
-      if (msgCounter >= variedPopups.length) return;
-
-      const msg = variedPopups[msgCounter];
+      const msg = variedPopups[msgCounter % variedPopups.length];
       msgCounter++;
-      msgCounterEl.innerText = `Note ${msgCounter} / ${variedPopups.length}`;
 
       const bubble = document.createElement('div');
       bubble.className = `popup-bubble type-${msg.type}`;
       bubble.innerHTML = `<span class="popup-tag">${msg.tag}</span>${msg.text}`;
 
       const isLeft = msgCounter % 2 === 0;
-      const topPositions = [14, 28, 42, 54];
+      const topPositions = [10, 24, 38, 52];
       const topPos = topPositions[msgCounter % topPositions.length];
       bubble.style.top = topPos + '%';
       if (isLeft) bubble.style.left = '4%';
@@ -785,23 +725,11 @@
 
       popupLayer.appendChild(bubble);
       setTimeout(() => bubble.remove(), 5600);
-
-      if (msgCounter >= variedPopups.length) {
-        clearInterval(popupInterval);
-        setTimeout(() => {
-          allMessagesFinished = true;
-          if (currentPhotoIdx === preloadedPhotos.length - 1 && photosShownCount >= preloadedPhotos.length) {
-            completePresentation();
-          }
-        }, 5600);
-      }
     }
 
     function startAutoLoops() {
-      slideInterval = setInterval(advanceSlideLoop, 4800);
-      if (!allMessagesFinished && msgCounter < variedPopups.length) {
-        popupInterval = setInterval(spawnPopupMessage, 2500);
-      }
+      slideInterval = setInterval(() => displayPhoto(currentPhotoIdx + 1), 4800);
+      popupInterval = setInterval(spawnPopupMessage, 2500);
     }
 
     function initSlideshowOnFirstClick() {
@@ -816,20 +744,6 @@
     }
 
     function toggleSlideshow() {
-      if (isFinished) {
-        isFinished = false;
-        allMessagesFinished = false;
-        msgCounter = 0;
-        photosShownCount = 0;
-        slideRunning = true;
-        startPianoMusic();
-        displayPhoto(currentPhotoIdx + 1);
-        spawnPopupMessage();
-        startAutoLoops();
-        slidePlayBtn.innerText = '⏸️ Pause Slideshow';
-        return;
-      }
-
       if (slideRunning) {
         slideRunning = false;
         clearInterval(slideInterval);
@@ -838,7 +752,7 @@
       } else {
         slideRunning = true;
         startPianoMusic();
-        if (msgCounter < variedPopups.length) spawnPopupMessage();
+        spawnPopupMessage();
         startAutoLoops();
         slidePlayBtn.innerText = '⏸️ Pause Slideshow';
       }
@@ -846,9 +760,7 @@
 
     function nextPhoto() {
       displayPhoto(currentPhotoIdx + 1);
-      if (msgCounter < variedPopups.length) {
-        spawnPopupMessage();
-      }
+      spawnPopupMessage();
     }
 
     // =========================================================================
